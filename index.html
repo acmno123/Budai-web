@@ -148,7 +148,7 @@
         <a href="#garage" class="hover:text-harborTeal transition-colors">雙主角與車庫</a>
         <a href="#radio-cheats" class="hover:text-harborTeal transition-colors">電台與密技</a>
         <a href="#demo" class="hover:text-harborTeal transition-colors">迷你試玩</a>
-        <a href="#updates" class="hover:text-gold transition-colors font-bold text-gold/90">v4.6 更新日誌</a>
+        <a id="navVersionLink" href="#updates" class="hover:text-gold transition-colors font-bold text-gold/90">v4.6 更新日誌</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -188,7 +188,7 @@
         <div class="lg:col-span-7">
           <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/40 bg-night/85 px-3.5 py-1 text-xs font-bold tracking-wider text-gold backdrop-blur-md mb-4">
             <span class="h-2 w-2 rounded-full bg-harborTeal animate-ping"></span>
-            <span>嘉義縣布袋鎮 ↔ 台南市北門區 • v4.6 技術更新實裝</span>
+            <span id="heroVersionBadge">嘉義縣布袋鎮 ↔ 台南市北門區 • v4.6 技術更新實裝</span>
           </div>
 
           <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl tracking-wide leading-none">
@@ -759,8 +759,47 @@
           <input id="devlogSearch" type="search" placeholder="搜尋版本或關鍵字（如 AI、手排）..." class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:border-gold focus:outline-none sm:w-56" />
         </div>
 
+        <!-- Live Game Progress Sync Panel -->
+        <div class="glass-card rounded-2xl p-4 border border-harborTeal/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="refresh-cw" class="h-4 w-4 text-harborTeal"></i>
+              <span class="text-xs sm:text-sm font-black text-white">跟隨遊戲更新進度同步</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="syncTabUrl" type="button" class="rounded-lg bg-harborTeal px-2.5 py-1 text-[11px] font-black text-night">遠端 JSON 同步</button>
+              <button id="syncTabPaste" type="button" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-gray-300 hover:bg-white/20">貼上遊戲日誌同步</button>
+              <button id="exportChangelogBtn" type="button" class="rounded-lg border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] font-bold text-gold hover:bg-gold hover:text-night transition">匯出 JSON</button>
+            </div>
+          </div>
+
+          <!-- Mode A: Remote JSON Sync -->
+          <div id="syncUrlBox" class="space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="syncJsonUrl" type="url" placeholder="輸入遊戲 changelog.json 網址（支援 CORS 的公開 JSON）" class="flex-1 rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white placeholder-gray-500 focus:border-harborTeal focus:outline-none" />
+              <button id="fetchChangelogBtn" type="button" class="rounded-xl bg-gradient-to-r from-harborTeal to-blue-500 px-4 py-2 text-xs font-black text-night hover:brightness-110 transition shrink-0">立即檢查同步</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="autoSyncCheck" type="checkbox" class="rounded border-white/20 bg-black/50 text-harborTeal" />
+                <span>每次開啟網站自動檢查此網址並更新</span>
+              </label>
+              <span id="syncStatusText" class="font-mono text-harborTeal">目前版本：v4.6（本機最新）</span>
+            </div>
+          </div>
+
+          <!-- Mode B: Direct Paste from Game UpdateLogModal -->
+          <div id="syncPasteBox" class="hidden space-y-2">
+            <textarea id="pasteLogInput" rows="3" placeholder="直接從遊戲內 UpdateLogModal 複製貼上新版本，例如：&#10;v4.7 新增東石漁人碼頭與雙載系統&#10;• 新增東石跨海大橋與夜市攤位&#10;• 支援雙載機車與副駕射擊" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white placeholder-gray-500 focus:border-gold focus:outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-gray-400">貼上後會自動更新主視覺版本徽章、導覽列與更新列表</span>
+              <button id="parsePasteLogBtn" type="button" class="rounded-xl bg-gradient-to-r from-gold to-sunset px-4 py-2 text-xs font-black text-night hover:brightness-110 transition shrink-0">解析並同步新版本</button>
+            </div>
+          </div>
+        </div>
+
         <div id="devlogFilters" class="flex flex-wrap gap-1.5">
-          <button type="button" data-tag="all" class="devlog-filter rounded-lg bg-gold px-3 py-1 text-xs font-black text-night">全部版本 (14)</button>
+          <button id="devlogAllBtn" type="button" data-tag="all" class="devlog-filter rounded-lg bg-gold px-3 py-1 text-xs font-black text-night">全部版本 (14)</button>
           <button type="button" data-tag="physics" class="devlog-filter rounded-lg bg-white/10 px-3 py-1 text-xs font-bold text-gray-300 hover:bg-white/20">車輛物理與 AI</button>
           <button type="button" data-tag="world" class="devlog-filter rounded-lg bg-white/10 px-3 py-1 text-xs font-bold text-gray-300 hover:bg-white/20">地圖與 3A 畫質</button>
           <button type="button" data-tag="gameplay" class="devlog-filter rounded-lg bg-white/10 px-3 py-1 text-xs font-bold text-gray-300 hover:bg-white/20">任務與多人連線</button>
@@ -2062,6 +2101,30 @@
       }
     ];
 
+    try {
+      const savedLogs = localStorage.getItem('budai_gta_devlogs');
+      if (savedLogs) {
+        const parsedLogs = JSON.parse(savedLogs);
+        if (Array.isArray(parsedLogs) && parsedLogs.length > 0) {
+          devlogs.length = 0;
+          parsedLogs.forEach(item => devlogs.push(item));
+        }
+      }
+    } catch (e) {}
+
+    function syncVersionBadges() {
+      const latest = devlogs[0] ? devlogs[0].version : 'v4.6';
+      document.getElementById('navVersionLink').textContent = `${latest} 更新日誌`;
+      document.getElementById('heroVersionBadge').textContent = `嘉義縣布袋鎮 ↔ 台南市北門區 • ${latest} 技術更新實裝`;
+      document.getElementById('devlogAllBtn').textContent = `全部版本 (${devlogs.length})`;
+      document.getElementById('syncStatusText').textContent = `目前版本：${latest}（共 ${devlogs.length} 筆紀錄）`;
+    }
+
+    function saveDevlogs() {
+      try { localStorage.setItem('budai_gta_devlogs', JSON.stringify(devlogs)); } catch (e) {}
+      syncVersionBadges();
+    }
+
     let activeDevTag = 'all';
     let devSearchQuery = '';
 
@@ -2385,6 +2448,116 @@
     brkBtn.addEventListener('mouseleave', () => { brakeHeld = false; });
     brkBtn.addEventListener('touchstart', e => { e.preventDefault(); brakeHeld = true; }, { passive: false });
     brkBtn.addEventListener('touchend', () => { brakeHeld = false; });
+
+    // 15. Game Changelog Auto-Sync & Paste Importer
+    syncVersionBadges();
+
+    document.getElementById('syncTabUrl').addEventListener('click', () => {
+      document.getElementById('syncUrlBox').classList.remove('hidden');
+      document.getElementById('syncPasteBox').classList.add('hidden');
+      document.getElementById('syncTabUrl').className = 'rounded-lg bg-harborTeal px-2.5 py-1 text-[11px] font-black text-night';
+      document.getElementById('syncTabPaste').className = 'rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-gray-300 hover:bg-white/20';
+    });
+    document.getElementById('syncTabPaste').addEventListener('click', () => {
+      document.getElementById('syncPasteBox').classList.remove('hidden');
+      document.getElementById('syncUrlBox').classList.add('hidden');
+      document.getElementById('syncTabPaste').className = 'rounded-lg bg-gold px-2.5 py-1 text-[11px] font-black text-night';
+      document.getElementById('syncTabUrl').className = 'rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-gray-300 hover:bg-white/20';
+    });
+
+    async function fetchRemoteChangelog(url, silent = false) {
+      const statusEl = document.getElementById('syncStatusText');
+      if (!url) {
+        if (!silent) showToast('請先輸入公開的 changelog.json 網址');
+        return;
+      }
+      statusEl.textContent = '正在檢查遠端遊戲版本...';
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const incoming = Array.isArray(data) ? data : (Array.isArray(data.versions) ? data.versions : []);
+        if (incoming.length === 0) throw new Error('JSON 格式無版本陣列');
+        const existingVersions = new Set(devlogs.map(d => d.version));
+        let added = 0;
+        incoming.slice().reverse().forEach(entry => {
+          if (entry.version && !existingVersions.has(entry.version)) {
+            devlogs.unshift({
+              version: String(entry.version),
+              date: entry.date || new Date().toISOString().slice(0, 10),
+              tag: entry.tag || 'gameplay',
+              title: entry.title || '遊戲內容更新',
+              items: Array.isArray(entry.items) ? entry.items : [String(entry.summary || '完成版本更新')]
+            });
+            added++;
+          }
+        });
+        saveDevlogs();
+        renderDevlogs();
+        showToast(added > 0 ? `已同步 ${added} 個新版本！` : '遠端檢查完成，目前已是最新版本');
+      } catch (err) {
+        statusEl.textContent = '無法讀取遠端 JSON（請確認網址支援 CORS 或改用「貼上遊戲日誌同步」）';
+        if (!silent) showToast('遠端連線失敗，建議使用「貼上遊戲日誌同步」或匯出 JSON');
+      }
+    }
+
+    try {
+      const savedUrl = localStorage.getItem('budai_gta_sync_url') || '';
+      const autoCheck = localStorage.getItem('budai_gta_auto_sync') === '1';
+      document.getElementById('syncJsonUrl').value = savedUrl;
+      document.getElementById('autoSyncCheck').checked = autoCheck;
+      if (autoCheck && savedUrl) fetchRemoteChangelog(savedUrl, true);
+    } catch (e) {}
+
+    document.getElementById('fetchChangelogBtn').addEventListener('click', () => {
+      const url = document.getElementById('syncJsonUrl').value.trim();
+      try { localStorage.setItem('budai_gta_sync_url', url); } catch (e) {}
+      fetchRemoteChangelog(url, false);
+    });
+
+    document.getElementById('autoSyncCheck').addEventListener('change', e => {
+      try {
+        localStorage.setItem('budai_gta_auto_sync', e.target.checked ? '1' : '0');
+        localStorage.setItem('budai_gta_sync_url', document.getElementById('syncJsonUrl').value.trim());
+      } catch (err) {}
+    });
+
+    document.getElementById('parsePasteLogBtn').addEventListener('click', () => {
+      const raw = document.getElementById('pasteLogInput').value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const firstLine = lines[0];
+      const verMatch = firstLine.match(/^(v\d+(?:\.\d+)*)\s*(.*)$/i);
+      const version = verMatch ? verMatch[1] : `v${(4.6 + devlogs.length * 0.1).toFixed(1)}`;
+      const title = (verMatch && verMatch[2]) ? verMatch[2].replace(/^[-·•:\s]+/, '') : firstLine;
+      const items = lines.slice(1).map(l => l.replace(/^[•\-*\d.]+\s*/, '')).filter(Boolean);
+      if (items.length === 0) items.push(title);
+
+      devlogs.unshift({
+        version,
+        date: new Date().toISOString().slice(0, 10),
+        tag: 'gameplay',
+        title: title || '遊戲更新',
+        items
+      });
+      saveDevlogs();
+      renderDevlogs();
+      document.getElementById('pasteLogInput').value = '';
+      showToast(`已成功同步 ${version} 至網站！`);
+    });
+
+    document.getElementById('exportChangelogBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(devlogs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'changelog.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 changelog.json，可上傳至遊戲伺服器供自動同步！');
+    });
 
     setInterval(() => {
       if (!engineOn) return;
