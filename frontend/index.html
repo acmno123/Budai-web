@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>布袋風雲 BUDAI COAST (布袋GTA) — Rust 全端官方網站</title>
+  <link data-trunk rel="copy-dir" href="assets" />
+  <link data-trunk rel="copy-dir" href="data" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#080C14',
+            panel: '#101726',
+            sunset: '#FF6B35',
+            neonPink: '#FF2A85',
+            harborTeal: '#00E5CC',
+            gold: '#FFC857'
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'Impact', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #080C14;
+      color: #F3F4F6;
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .gta-stroke {
+      text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 6px 24px rgba(255, 42, 133, 0.45);
+    }
+    .glass-card {
+      background: rgba(16, 23, 38, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .neon-border {
+      box-shadow: 0 0 26px rgba(0, 229, 204, 0.14), inset 0 0 12px rgba(255, 42, 133, 0.07);
+    }
+    @keyframes cockpitShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-2px, 1.5px) rotate(-0.3deg); }
+      50% { transform: translate(2px, -1.5px) rotate(0.3deg); }
+      75% { transform: translate(-1.5px, -1px) rotate(-0.2deg); }
+    }
+    .shake-light { animation: cockpitShake 0.16s infinite; }
+    .shake-heavy { animation: cockpitShake 0.08s infinite; }
+    @keyframes backlightFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.28; }
+    }
+    .flicker-warn { animation: backlightFlicker 1.4s infinite; }
+  </style>
+</head>
+<body class="antialiased selection:bg-neonPink selection:text-white"></body>
+</html>
