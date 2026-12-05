@@ -140,6 +140,7 @@ pub fn updates_section(props: &UpdatesProps) -> Html {
             let wish_el = wish_ref.cast::<HtmlTextAreaElement>();
             let on_reload = on_reload.clone();
             let sync_msg = sync_msg.clone();
+            let current_reqs_for_submit = props_reqs_clone.clone();
             spawn_local(async move {
                 let body = json!({ "name": name, "req_type": req_type, "text": text });
                 let mut saved_api = false;
@@ -152,7 +153,7 @@ pub fn updates_section(props: &UpdatesProps) -> Html {
                     }
                 }
                 if !saved_api {
-                    let mut next_reqs = props_reqs_clone.clone();
+                    let mut next_reqs = current_reqs_for_submit;
                     let next_id = next_reqs.iter().map(|r| r.id).max().unwrap_or(0) + 1;
                     next_reqs.insert(0, UpdateRequest {
                         id: next_id,
@@ -279,14 +280,24 @@ pub fn updates_section(props: &UpdatesProps) -> Html {
                                 props.requests.iter().map(|req| {
                                     let id = req.id;
                                     let on_reload = props.on_reload.clone();
+                                    let reqs_for_up = props.requests.clone();
                                     let upvote = Callback::from(move |_| {
                                         let on_reload = on_reload.clone();
+                                        let mut next_reqs = reqs_for_up.clone();
                                         spawn_local(async move {
+                                            let mut ok_api = false;
                                             if let Ok(r) = Request::post(&format!("/api/requests/{}/upvote", id)).send().await {
                                                 if r.ok() {
-                                                    on_reload.emit(());
+                                                    ok_api = true;
                                                 }
                                             }
+                                            if !ok_api {
+                                                if let Some(item) = next_reqs.iter_mut().find(|r| r.id == id) {
+                                                    item.votes += 1;
+                                                }
+                                                save_local_storage("budai_pages_reqs", &next_reqs);
+                                            }
+                                            on_reload.emit(());
                                         });
                                     });
                                     html! {
